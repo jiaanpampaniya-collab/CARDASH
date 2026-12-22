@@ -1,83 +1,10 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#080a10">
-<title>CarDash</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header>
-  <div class="brand">✦ CARDASH</div>
-  <div class="clock" id="clock">00:00</div>
-</header>
-
-<main>
-  <section class="welcome">
-    <span class="muted">YOUR DIGITAL COCKPIT</span>
-    <h1>Good driving.</h1>
-    <p>Your journey, beautifully simplified.</p>
-  </section>
-
-  <section class="speed-card">
-    <div class="card-label">CURRENT SPEED</div>
-    <div class="speed-display">
-      <span id="speed">0</span>
-      <small>KM/H</small>
-    </div>
-    <div class="speed-line"><span></span></div>
-    <div class="speed-footer">
-      <span>STATIONARY</span>
-      <span>LIVE DASHBOARD</span>
-    </div>
-  </section>
-
-  <section class="grid">
-    <div class="tile">
-      <span class="icon">◷</span>
-      <p>TRIP TIME</p>
-      <h2 id="trip">00:00</h2>
-    </div>
-
-    <div class="tile">
-      <span class="icon">↗</span>
-      <p>DISTANCE</p>
-      <h2 id="distance">0.0 km</h2>
-    </div>
-
-    <div class="tile">
-      <span class="icon">◉</span>
-      <p>ENGINE</p>
-      <h2>READY</h2>
-    </div>
-
-    <div class="tile">
-      <span class="icon">⌖</span>
-      <p>LOCATION</p>
-      <h2 id="location">Unavailable</h2>
-    </div>
-  </section>
-
-  <section class="music">
-    <div>
-      <span class="muted">ENTERTAINMENT</span>
-      <h2>Music player</h2>
-      <p>Enjoy your favourite music.</p>
-    </div>
-    <button id="musicBtn">▶</button>
-    <input type="file" id="musicFile" accept="audio/*" hidden>
-    <audio id="audio"></audio>
-  </section>
-
-  <section class="bottom">
-    <span>✦</span>
-    <p>Designed for the journey.</p>
-    <span>CAR DASH v1.0</span>
-  </section>
-</main>
-
-<script src="app.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080a10"><title>CarDash</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand">✦ CARDASH</div><div class="clock" id="clock">--:--</div></header><main>
+<section class="welcome"><span class="muted">YOUR DIGITAL COCKPIT</span><h1>Good driving.</h1><p>Your journey, beautifully simplified.</p></section>
+<section class="speed-card"><div class="card-label">CURRENT SPEED</div><div class="speed-display"><span id="speed">0</span><small>KM/H</small></div><div class="speed-line"><span id="speedLine"></span></div><div class="speed-footer"><span id="motion">WAITING FOR GPS</span><span>LIVE DASHBOARD</span></div></section>
+<section class="grid"><div class="tile"><span class="icon">◷</span><p>TRIP TIME</p><h2 id="trip">00:00</h2></div><div class="tile"><span class="icon">↗</span><p>DISTANCE</p><h2 id="distance">0.00 km</h2></div><div class="tile"><span class="icon">◉</span><p>GPS</p><h2 id="location">Not started</h2></div><div class="tile"><span class="icon">⌖</span><p>TRIP STATUS</p><h2 id="tripStatus">Stopped</h2></div></section>
+<section class="panel"><div class="section-head"><div><span class="muted">WEB</span><h2>Browser</h2></div></div><form id="browseForm" class="browser-row"><input id="address" type="url" inputmode="url" placeholder="Search Google or enter a website" autocomplete="url"><button class="action" type="submit">Go</button></form><div class="quick"><button data-url="https://www.google.com">Google</button><button data-url="https://www.youtube.com">YouTube</button><button data-url="https://www.wikipedia.org">Wikipedia</button></div><p class="hint">Some websites block embedded viewing. Use the open button to open them in Safari.</p><button id="openBrowser" class="secondary full">Open website in Safari</button></section>
+<section class="panel"><div class="section-head"><div><span class="muted">ON THIS IPHONE</span><h2>Video player</h2></div></div><p class="hint">Use video only when safely parked. Playback is on your iPhone; CarPlay video display is not supported by this app.</p><div class="actions"><label class="action file-button">Choose video<input id="videoFile" type="file" accept="video/*" hidden></label><label class="action file-button">Load M3U/M3U8<input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/*,video/*" hidden></label></div><video id="video" controls playsinline preload="metadata"></video><div id="playlistInfo" class="hint">No playlist loaded.</div><div class="actions"><button id="prevTrack" class="secondary">Previous</button><button id="nextTrack" class="secondary">Next</button></div></section>
+<section class="panel"><div class="section-head"><div><span class="muted">JOURNEY</span><h2>Trip tracker</h2></div></div><p class="hint">GPS tracking needs location permission. Distance is an estimate from GPS updates.</p><div class="actions"><button id="startTrip" class="action">Start trip</button><button id="stopTrip" class="secondary" disabled>Stop trip</button><button id="resetTrip" class="secondary">Reset</button></div></section>
+<section class="bottom"><span>✦</span><p>Made for the journey.</p><span>CARDASH · FREE</span></section></main><script src="app.js"></script></body></html>

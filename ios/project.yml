@@ -1,4 +1,4 @@
-﻿name: CarDash
+name: CarDash
 options:
   bundleIdPrefix: com.jiaanz
   deploymentTarget:
@@ -11,14 +11,12 @@ targets:
     sources:
       - Sources
       - Resources
+    info:
+      path: Info.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.jiaanz.cardash
         PRODUCT_NAME: CarDash
         SWIFT_VERSION: 5.0
-        TARGETED_DEVICE_FAMILY: 1
-        INFOPLIST_KEY_CFBundleDisplayName: CarDash
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        GENERATE_INFOPLIST_FILE: YES
-        CODE_SIGN_STYLE: Manual
-        CODE_SIGNING_ALLOWED: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic

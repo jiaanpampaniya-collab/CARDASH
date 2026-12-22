@@ -1,46 +1,13 @@
-﻿const clock=document.getElementById("clock");
-const speed=document.getElementById("speed");
-const line=document.querySelector(".speed-line span");
-const trip=document.getElementById("trip");
-const distance=document.getElementById("distance");
-
-let start=Date.now();
-
-function update(){
- const now=new Date();
- clock.textContent=now.toLocaleTimeString([],{
-  hour:"2-digit",minute:"2-digit"
- });
- const elapsed=Math.floor((Date.now()-start)/1000);
- trip.textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");
-}
-setInterval(update,1000);
-update();
-
-if(navigator.geolocation){
- navigator.geolocation.getCurrentPosition(
-  ()=>document.getElementById("location").textContent="Available",
-  ()=>document.getElementById("location").textContent="Unavailable"
- );
-}
-
-const musicBtn=document.getElementById("musicBtn");
-const musicFile=document.getElementById("musicFile");
-const audio=document.getElementById("audio");
-
-musicBtn.onclick=()=>{
- if(!audio.src) return musicFile.click();
- if(audio.paused) audio.play();
- else audio.pause();
-};
-musicFile.onchange=()=>{
- if(musicFile.files[0]){
- audio.src=URL.createObjectURL(musicFile.files[0]);
- audio.play();
- }
-};
-audio.onplay=()=>musicBtn.textContent="Ⅱ";
-audio.onpause=()=>musicBtn.textContent="▶";
-
-// Speed is deliberately not simulated.
-// Actual speed requires an appropriate connected data source.
+const $=id=>document.getElementById(id);let tripRunning=false,tripStart=0,elapsedBefore=0,distanceKm=0,lastPoint=null,watchId=null,playlist=[],trackIndex=0;
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('trip').textContent=fmtTime(elapsedBefore+(tripRunning?Math.floor((Date.now()-tripStart)/1000):0))}setInterval(tick,1000);tick();
+function setTripUI(){$('tripStatus').textContent=tripRunning?'Tracking':'Stopped';$('startTrip').disabled=tripRunning;$('stopTrip').disabled=!tripRunning}
+function distance(a,b){const r=6371,rad=x=>x*Math.PI/180, dLat=rad(b.latitude-a.latitude),dLon=rad(b.longitude-a.longitude),x=Math.sin(dLat/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(dLon/2)**2;return 2*r*Math.asin(Math.sqrt(x))}
+$('startTrip').onclick=()=>{if(!navigator.geolocation){$('location').textContent='Unsupported';return}if(tripRunning)return;tripRunning=true;tripStart=Date.now();lastPoint=null;setTripUI();watchId=navigator.geolocation.watchPosition(pos=>{const c=pos.coords;$('location').textContent='GPS active';$('speed').textContent=c.speed==null?'—':Math.max(0,Math.round(c.speed*3.6));$('motion').textContent='GPS CONNECTED';if(lastPoint&&c.accuracy<60){const d=distance(lastPoint,c);if(d<0.5)distanceKm+=d}$('distance').textContent=distanceKm.toFixed(2)+' km';lastPoint={latitude:c.latitude,longitude:c.longitude};},err=>{$('location').textContent=err.code===1?'Permission denied':'GPS unavailable';$('motion').textContent='GPS UNAVAILABLE';},{enableHighAccuracy:true,maximumAge:3000,timeout:15000})};
+$('stopTrip').onclick=()=>{if(!tripRunning)return;elapsedBefore+=Math.floor((Date.now()-tripStart)/1000);tripRunning=false;if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;lastPoint=null;setTripUI();tick()};$('resetTrip').onclick=()=>{if(tripRunning){$('stopTrip').click()}elapsedBefore=0;distanceKm=0;$('distance').textContent='0.00 km';tick()};setTripUI();
+function normalizeUrl(s){s=s.trim();if(!s)return'';if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)){if(!s.includes('.')||s.includes(' '))return 'https://www.google.com/search?q='+encodeURIComponent(s);return 'https://'+s}return s}
+function browse(s){const u=normalizeUrl(s);if(!u)return;$('address').value=u;window.open(u,'_blank')}
+$('browseForm').onsubmit=e=>{e.preventDefault();browse($('address').value)};$('openBrowser').onclick=()=>browse($('address').value);document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>browse(b.dataset.url));
+const video=$('video');$('videoFile').onchange=e=>{const f=e.target.files[0];if(f){video.src=URL.createObjectURL(f);video.load()}};
+function loadTrack(i){if(!playlist.length)return;trackIndex=(i+playlist.length)%playlist.length;const t=playlist[trackIndex];video.src=t.url;video.load();$('playlistInfo').textContent=`${trackIndex+1} / ${playlist.length} · ${t.name}`}
+$('playlistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();const lines=txt.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));const base=new URL('.',location.href);playlist=lines.map(line=>({name:line.split('/').pop()||line,url:/^https?:|^blob:|^file:/i.test(line)?line:new URL(line,base).href}));if(!playlist.length){$('playlistInfo').textContent='No playable entries found. Local playlist paths may need their media files selected individually.';return}loadTrack(0)};$('nextTrack').onclick=()=>loadTrack(trackIndex+1);$('prevTrack').onclick=()=>loadTrack(trackIndex-1);video.onended=()=>{if(playlist.length)loadTrack(trackIndex+1)};
