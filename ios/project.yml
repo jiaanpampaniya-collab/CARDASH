@@ -1,0 +1,24 @@
+﻿name: CarDash
+options:
+  bundleIdPrefix: com.jiaanz
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  CarDash:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jiaanz.cardash
+        PRODUCT_NAME: CarDash
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: 1
+        INFOPLIST_KEY_CFBundleDisplayName: CarDash
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO

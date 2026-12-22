@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080a10">
+<title>CarDash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">✦ CARDASH</div>
+  <div class="clock" id="clock">00:00</div>
+</header>
+
+<main>
+  <section class="welcome">
+    <span class="muted">YOUR DIGITAL COCKPIT</span>
+    <h1>Good driving.</h1>
+    <p>Your journey, beautifully simplified.</p>
+  </section>
+
+  <section class="speed-card">
+    <div class="card-label">CURRENT SPEED</div>
+    <div class="speed-display">
+      <span id="speed">0</span>
+      <small>KM/H</small>
+    </div>
+    <div class="speed-line"><span></span></div>
+    <div class="speed-footer">
+      <span>STATIONARY</span>
+      <span>LIVE DASHBOARD</span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="tile">
+      <span class="icon">◷</span>
+      <p>TRIP TIME</p>
+      <h2 id="trip">00:00</h2>
+    </div>
+
+    <div class="tile">
+      <span class="icon">↗</span>
+      <p>DISTANCE</p>
+      <h2 id="distance">0.0 km</h2>
+    </div>
+
+    <div class="tile">
+      <span class="icon">◉</span>
+      <p>ENGINE</p>
+      <h2>READY</h2>
+    </div>
+
+    <div class="tile">
+      <span class="icon">⌖</span>
+      <p>LOCATION</p>
+      <h2 id="location">Unavailable</h2>
+    </div>
+  </section>
+
+  <section class="music">
+    <div>
+      <span class="muted">ENTERTAINMENT</span>
+      <h2>Music player</h2>
+      <p>Enjoy your favourite music.</p>
+    </div>
+    <button id="musicBtn">▶</button>
+    <input type="file" id="musicFile" accept="audio/*" hidden>
+    <audio id="audio"></audio>
+  </section>
+
+  <section class="bottom">
+    <span>✦</span>
+    <p>Designed for the journey.</p>
+    <span>CAR DASH v1.0</span>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
